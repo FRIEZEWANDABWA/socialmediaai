@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media AI - Automated Content Creation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="enhanced-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> Social Media AI</h1>
+            <p>Automated content creation and posting</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card create-post-card">
+                <h2><i class="fas fa-rocket"></i> AI Content Creator</h2>
+                <form id="postForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-lightbulb"></i> Topic/Theme:</label>
+                            <input type="text" id="topic" placeholder="e.g., AI Revolution, Business Growth, Tech Trends" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-edit"></i> Custom Message (Optional):</label>
+                            <textarea id="customMessage" placeholder="Add your own message or context that AI should include..." rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-palette"></i> Content Style:</label>
+                            <div class="style-selector">
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="professional" checked>
+                                    <span class="style-card">
+                                        <i class="fas fa-briefcase"></i>
+                                        <strong>Professional</strong>
+                                        <small>Corporate & Expert</small>
+                                    </span>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="creative">
+                                    <span class="style-card">
+                                        <i class="fas fa-paint-brush"></i>
+                                        <strong>Creative</strong>
+                                        <small>Artistic & Unique</small>
+                                    </span>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="casual">
+                                    <span class="style-card">
+                                        <i class="fas fa-smile"></i>
+                                        <strong>Casual</strong>
+                                        <small>Friendly & Relatable</small>
+                                    </span>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="motivational">
+                                    <span class="style-card">
+                                        <i class="fas fa-fire"></i>
+                                        <strong>Motivational</strong>
+                                        <small>Inspiring & Powerful</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-share-alt"></i> Select Platforms:</label>
+                        <div class="platform-selector">
+                            <label class="platform-option">
+                                <input type="checkbox" name="platforms" value="instagram">
+                                <span class="platform-card instagram">
+                                    <i class="fab fa-instagram"></i>
+                                    <strong>Instagram</strong>
+                                    <small>Visual Stories</small>
+                                </span>
+                            </label>
+                            <label class="platform-option">
+                                <input type="checkbox" name="platforms" value="twitter">
+                                <span class="platform-card twitter">
+                                    <i class="fab fa-twitter"></i>
+                                    <strong>Twitter/X</strong>
+                                    <small>Quick Updates</small>
+                                </span>
+                            </label>
+                            <label class="platform-option">
+                                <input type="checkbox" name="platforms" value="linkedin">
+                                <span class="platform-card linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                    <strong>LinkedIn</strong>
+                                    <small>Professional Network</small>
+                                </span>
+                            </label>
+                            <label class="platform-option">
+                                <input type="checkbox" name="platforms" value="facebook">
+                                <span class="platform-card facebook">
+                                    <i class="fab fa-facebook"></i>
+                                    <strong>Facebook</strong>
+                                    <small>Community Reach</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="advanced-options">
+                        <button type="button" class="toggle-advanced">
+                            <i class="fas fa-cog"></i> Advanced Options
+                        </button>
+                        <div class="advanced-content" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Image Style:</label>
+                                    <select id="imageStyle">
+                                        <option value="modern">Modern & Clean</option>
+                                        <option value="vibrant">Vibrant & Colorful</option>
+                                        <option value="minimal">Minimal & Simple</option>
+                                        <option value="corporate">Corporate & Professional</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Post Timing:</label>
+                                    <select id="timing">
+                                        <option value="now">Post Now</option>
+                                        <option value="schedule">Schedule Later</option>
+                                        <option value="optimal">Optimal Time</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-generate">
+                        <i class="fas fa-magic"></i> 
+                        <span>Generate Multi-Platform Content</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="card preview-card">
+                <h2><i class="fas fa-eye"></i> Content Preview</h2>
+                <div id="preview" class="preview-area">
+                    <div class="placeholder">
+                        <div class="placeholder-animation">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>AI Content Generator</h3>
+                        <p>Select platforms and generate amazing content instantly</p>
+                    </div>
+                </div>
+                
+                <div id="multiPreview" class="multi-preview" style="display: none;">
+                    <div class="preview-tabs">
+                        <button class="tab-btn active" data-platform="all">All Platforms</button>
+                        <button class="tab-btn" data-platform="instagram">Instagram</button>
+                        <button class="tab-btn" data-platform="twitter">Twitter</button>
+                        <button class="tab-btn" data-platform="linkedin">LinkedIn</button>
+                        <button class="tab-btn" data-platform="facebook">Facebook</button>
+                    </div>
+                    
+                    <div class="preview-content-area">
+                        <div class="generated-image">
+                            <img id="generatedImg" src="" alt="Generated Image">
+                            <div class="image-overlay">
+                                <button class="btn-icon" onclick="regenerateImage()">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="platform-previews" id="platformPreviews">
+                            <!-- Platform-specific previews will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="btn-success" onclick="scheduleAllPosts()">
+                            <i class="fas fa-calendar-plus"></i> Schedule All
+                        </button>
+                        <button class="btn-primary" onclick="postToAllPlatforms()">
+                            <i class="fas fa-rocket"></i> Post to All Platforms
+                        </button>
+                        <button class="btn-secondary" onclick="saveAsDraft()">
+                            <i class="fas fa-save"></i> Save Draft
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card scheduled-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Content Calendar</h2>
+                    <div class="calendar-controls">
+                        <button class="btn-icon" onclick="prevWeek()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="current-week">This Week</span>
+                        <button class="btn-icon" onclick="nextWeek()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="calendar-view">
+                    <div class="calendar-days">
+                        <div class="day-column">
+                            <div class="day-header">Mon</div>
+                            <div class="day-posts" data-day="monday"></div>
+                        </div>
+                        <div class="day-column">
+                            <div class="day-header">Tue</div>
+                            <div class="day-posts" data-day="tuesday"></div>
+                        </div>
+                        <div class="day-column">
+                            <div class="day-header">Wed</div>
+                            <div class="day-posts" data-day="wednesday"></div>
+                        </div>
+                        <div class="day-column">
+                            <div class="day-header">Thu</div>
+                            <div class="day-posts" data-day="thursday"></div>
+                        </div>
+                        <div class="day-column">
+                            <div class="day-header">Fri</div>
+                            <div class="day-posts" data-day="friday"></div>
+                        </div>
+                        <div class="day-column">
+                            <div class="day-header">Sat</div>
+                            <div class="day-posts" data-day="saturday"></div>
+                        </div>
+                        <div class="day-column">
+                            <div class="day-header">Sun</div>
+                            <div class="day-posts" data-day="sunday"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="scheduledPosts" class="scheduled-list">
+                    <div class="no-posts">
+                        <i class="fas fa-calendar-plus"></i>
+                        <p>No scheduled posts yet</p>
+                        <small>Create your first automated post above</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card analytics-card">
+                <h2><i class="fas fa-chart-line"></i> Performance Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="totalPosts">0</span>
+                            <span class="stat-label">Posts Created</span>
+                            <span class="stat-trend">+12% this week</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="scheduledCount">0</span>
+                            <span class="stat-label">Scheduled</span>
+                            <span class="stat-trend">Next: 2 hours</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="engagementRate">94%</span>
+                            <span class="stat-label">Engagement</span>
+                            <span class="stat-trend">+8% vs last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="reachCount">2.4K</span>
+                            <span class="stat-label">Total Reach</span>
+                            <span class="stat-trend">+24% growth</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions-grid">
+                    <button class="quick-action-btn" onclick="openAnalytics()">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>View Analytics</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="optimizePosting()">
+                        <i class="fas fa-target"></i>
+                        <span>Optimize Times</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="exportReport()">
+                        <i class="fas fa-download"></i>
+                        <span>Export Report</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="enhanced-app.js"></script>
+</body>
+</html>
